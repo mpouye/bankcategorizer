@@ -1,0 +1,10 @@
+{
+  "Groceries": ["MERCADONA", "CARREFOUR", "LIDL", "ALDI"],
+  "Restaurants & Cafes": ["UBER EATS", "JUST EAT", "RESTAURANT", "STARBUCKS", "CAFE"],
+  "Transport": ["UBER", "CABIFY", "TMB", "RENFE", "METRO", "TAXI"],
+  "Rent": ["RENT", "ALQUILER"],
+  "Utilities": ["ELECTRICITY", "WATER BILL", "GAS", "INTERNET", "FIBRA"],
+  "Subscriptions": ["SPOTIFY", "NETFLIX", "DISNEY", "SUBSCRIPTION"],
+  "Income": ["PAYROLL", "SALARY", "NOMINA"],
+  "Shopping": ["ZARA", "AMAZON", "H&M", "FNAC"]
+}
