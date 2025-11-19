@@ -1,0 +1,118 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Bank Categorizer</title>
+
+    <!-- Bootstrap CSS (quick way to not look horrible) -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    >
+
+    <style>
+      body {
+        background: #f5f6fa;
+      }
+      .page-wrapper {
+        min-height: 100vh;
+      }
+      .card {
+        border-radius: 14px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+      }
+      .brand-title {
+        letter-spacing: 0.05em;
+        font-size: 0.9rem;
+        text-transform: uppercase;
+        color: #6c757d;
+      }
+      .hero-title {
+        font-weight: 700;
+      }
+      .hero-subtitle {
+        color: #6c757d;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-wrapper d-flex align-items-center justify-content-center">
+      <div class="container" style="max-width: 800px;">
+        <!-- Header / Hero -->
+        <div class="text-center mb-4">
+          <div class="brand-title">Bank Categorizer</div>
+          <h1 class="hero-title mt-2">See where your money goes</h1>
+          <p class="hero-subtitle">
+            Upload a CSV of your transactions and get a summary by category.
+          </p>
+        </div>
+
+        <!-- Upload card -->
+        <div class="card mb-4">
+          <div class="card-body">
+            <form method="post" enctype="multipart/form-data" class="row g-3 align-items-center">
+              <div class="col-md-8">
+                <label class="form-label mb-1">Transactions CSV</label>
+                <input
+                  type="file"
+                  name="transactions"
+                  class="form-control"
+                  accept=".csv"
+                  required
+                >
+                <div class="form-text">
+                  Columns required: <code>date</code>, <code>description</code>, <code>amount</code>
+                </div>
+              </div>
+              <div class="col-md-4 d-flex align-items-end justify-content-md-end">
+                <button type="submit" class="btn btn-primary w-100">
+                  Analyze spending
+                </button>
+              </div>
+            </form>
+
+            {% if error %}
+              <div class="alert alert-danger mt-3 mb-0">
+                {{ error }}
+              </div>
+            {% endif %}
+          </div>
+        </div>
+
+        <!-- Results -->
+        {% if summary %}
+          <div class="card">
+            <div class="card-body">
+              <h2 class="h5 mb-3">Summary by category</h2>
+
+              <div class="table-responsive">
+                <table class="table table-sm align-middle mb-0">
+                  <thead class="table-light">
+                    <tr>
+                      <th>Category</th>
+                      <th class="text-end">Total amount</th>
+                      <th class="text-end"># Transactions</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {% for row in summary %}
+                      <tr>
+                        <td>{{ row.category }}</td>
+                        <td class="text-end">
+                          {{ "%.2f"|format(row.total_amount) }}
+                        </td>
+                        <td class="text-end">
+                          {{ row.transaction_count }}
+                        </td>
+                      </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </body>
+</html>
